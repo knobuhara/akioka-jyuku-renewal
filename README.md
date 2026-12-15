@@ -20,15 +20,41 @@ Vue.js + Vite で構築された、秋岡塾用の最新ホームページです
 ```
 akioka-jyuku-renewal/
 ├── src/
-│   ├── App.vue          # メインコンポーネント（全体レイアウト）
-│   ├── main.ts          # エントリーポイント
-│   ├── style.css        # グローバルスタイル
-│   └── assets/          # 画像・アイコン等
-├── index.html           # HTMLテンプレート
-├── package.json         # 依存関係とスクリプト
-├── tsconfig.json        # TypeScript設定
-├── vite.config.ts       # Vite設定
-└── README.md            # このファイル
+│   ├── App.vue                    # 共通レイアウトとナビゲーション
+│   ├── main.ts                    # アプリケーションのエントリーポイント
+│   ├── style.css                  # グローバルスタイル
+│   ├── counter.ts                 # サンプル用カウンター処理
+│   ├── router/
+│   │   └── index.ts               # ページルート定義
+│   ├── pages/                     # 各ページのVueコンポーネント
+│   ├── data/
+│   │   └── news.ts                # ニュース一覧・XMLの読み込み
+│   └── assets/                    # アプリにバンドルする画像等
+├── news/                          # ニュース記事の原稿（XML・画像・PDF）
+│   ├── index.json                 # 記事ファイル一覧
+│   └── yyyy/mm/dd.xml             # 記事（年/月/日）
+├── resource/
+│   ├── hero/                      # ヒーローのスライド写真
+│   ├── akioka.jpg                 # サイトロゴ画像
+│   └── jyukucho.jpg               # 道場長の画像
+├── public/                        # ビルド時にそのまま公開先へコピーするファイル
+│   ├── contact-config.json        # Apps Scriptの送信先設定
+│   ├── favicon.png
+│   └── icons.svg
+├── google-apps-script/
+│   └── Code.gs                    # 問い合わせ受付・通知処理
+├── tests/
+│   └── contact-apps-script.test.cjs
+├── doc/                           # 補足資料（クイックスタート・納品概要）
+├── dist/                          # ビルド成果物（npm run buildで生成）
+├── DEPLOYMENT.md                  # Xserverテスト・さくら本番公開手順
+├── index.html                     # HTMLテンプレート
+├── .gitignore                     # Git管理対象外の指定
+├── package.json                   # 依存関係とコマンド
+├── package-lock.json              # npm依存関係ロックファイル
+├── tsconfig.json                  # TypeScript設定
+├── vite.config.ts                 # Vite設定・ニュース/写真のビルド処理
+└── README.md                      # プロジェクト概要・運用情報
 ```
 
 ## 📋 ページ構成
@@ -156,6 +182,46 @@ const philosophyItems = [
 ]
 ```
 
+### ニュースの追加
+
+プロジェクト直下の `news/年/月/日.xml` に記事を保存し、[記事一覧](news/index.json) に `news/` からの相対パスを追加します。同日に複数の記事がある場合は、
+`14.xml`、`14-2.xml`、`14-3.xml` のように連番を付けます。年月日はゼロ埋めしてください。
+一覧に記載された記事が日付の新しい順に表示されます。
+
+```json
+[
+  "2026/12/14.xml",
+  "2026/12/14-2.xml"
+]
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<news>
+  <title>体験会のお知らせ</title>
+  <category>お知らせ</category>
+  <isNew>true</isNew>
+  <body>体験会を開催します。
+ぜひご参加ください。</body>
+  <image src="event.jpg" alt="体験会の様子" />
+  <link href="https://example.com/">詳細はこちら</link>
+  <pdf href="guide.pdf">ご案内PDF</pdf>
+</news>
+```
+
+- `title` は必須です。`category`、`isNew` は省略できます。`isNew` は `true` または `false` で指定し、省略時は `false` です。
+- `body`、`image`、`link`、`pdf` は任意で、複数回・好きな順番で記述できます。`image` の `alt` は必須です。
+- 画像やPDFはXMLと同じフォルダに置くか、XMLからの相対パスで `news` 内のファイルを指定できます。リンク、画像、PDFにはHTTP(S) URLも使用できます。リンクのみ `mailto:`、`tel:` にも対応します。
+- 画像はJPG、JPEG、PNG、WebP、GIF、AVIF、SVGに対応しています。XML内の `&` などは `&amp;` のようにエスケープしてください。
+- 日付はファイル名から表示されます。表示を変更する場合は `<displayDate>2024年11月</displayDate>` を追加できます。
+- `isNew` が `true` の記事には日付の横に `NEW` が表示され、1件以上ある間はナビゲーションにも表示されます。表示を終了するには該当記事を `false` に変更してください。
+- 初回デプロイ時は `news/` の内容が `dist/news-data/` にコピーされます。以降の記事更新に再ビルドは不要です。
+- 公開時は、追加・変更したXMLと画像・PDFを公開先の `news-data/` の同じ相対パスにアップロードし、最後に更新した `news/index.json` を公開先の `news-data/index.json` に上書きします。削除時は先に一覧から記事を外してから、公開先のXMLを削除してください。ローカルの `news/` も最新に保ってください。
+- ブラウザはページ表示時に一覧とXMLを再取得します。公開先やCDNでキャッシュが有効な場合は、ニュースファイルのキャッシュ設定・無効化も確認してください。
+- 公開先は静的ファイルの追加・上書き・削除ができる必要があります。公開したニュースファイルは誰でも取得できます。
+
+既存記事は日付が月単位のため、ファイル名の日付を仮に `01` とし、画面には従来どおり年月を表示しています。
+
 ### スタイルの変更
 
 [App.vue](src/App.vue) の `<style scoped>` セクションを編集するか、
@@ -175,6 +241,8 @@ const philosophyItems = [
 各セクションはモバイルファーストアプローチで設計されています。
 
 ## 🌐 ホスティング
+
+Xserverのテスト公開と、さくらのレンタルサーバへの本番公開手順は[デプロイ手順書](DEPLOYMENT.md)を参照してください。
 
 以下のサービスでホスティング可能です：
 
@@ -204,10 +272,22 @@ vercel
 - Instagramリンク
 - 地図リンク（Google Maps）
 
-フォーム送信機能を追加する場合は、以下の選択肢があります：
-- **Formspree** - 外部フォーム処理サービス
-- **Firebase** - Google提供のバックエンド
-- **バックエンド開発** - Node.js/Express等での実装
+フォームはGoogle Apps Script経由でGoogleフォームに保存し、管理者へメール通知します。
+Apps Scriptが設定されるまでは送信ボタンは無効です。
+
+### Google Apps Scriptの設定
+
+1. フォームの編集画面を開き、右上の「︙」から「スクリプト エディタ」または「Apps Script」を開きます。
+2. [Code.gs](google-apps-script/Code.gs) の内容をApps Scriptの `Code.gs` に貼り付けて保存します。
+3. Apps Scriptの「プロジェクトの設定」→「スクリプト プロパティ」で、名前 `FORM_ID`、値にフォームの**編集画面**のURL `https://docs.google.com/forms/d/フォームID/edit` のフォームIDを設定します。回答者用URLの `d/e/...` は使えません。編集画面URLや認証情報は公開しないでください。
+4. 「デプロイ」→「新しいデプロイ」→「ウェブアプリ」で、実行ユーザーを「自分」、アクセスできるユーザーを「全員」に設定し、フォームの保存とメール送信の権限を承認してデプロイします。
+5. デプロイされた `/exec` で終わるURLを [contact-config.json](public/contact-config.json) の `appsScriptUrl` に設定します。本番では公開先の `contact-config.json` も上書きします。
+6. ダミーの内容で送信し、Googleフォームの「回答」と `nagano2kumamoto@gmail.com` の両方を確認します。通知が二重に届く場合はフォーム自体のメール通知設定も確認してください。
+
+フォームの質問名・種類・選択肢はサイトと一致させてください。サイトの選択肢やGoogleフォームを変更した場合は、Apps Scriptも合わせて更新し、新しいバージョンをデプロイします。
+送信後はGoogleの結果ページに移動します。記録後のメール通知に失敗した場合、重複を避けるため再送せず電話で連絡するよう案内します。
+送信完了画面にホームページへのリンクを表示するには、スクリプト プロパティ `SITE_HOME_URL` に公開先のHTTPS URL（例：`https://test.example.com/`）を設定してください。URLはホスト名と任意のパスのみ指定でき、クエリ文字列やフラグメントは使えません。未設定または不正な場合はリンクを表示しません。公開先を変更した際は、このプロパティも更新してください。
+このウェブアプリは誰でも呼び出せるため、迷惑送信やGoogleの利用制限に注意してください。
 
 ## 🎯 今後の拡張案
 

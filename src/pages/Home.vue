@@ -2,6 +2,15 @@
   <div class="home">
     <!-- Hero Section -->
     <section class="hero">
+      <img
+        v-for="(image, index) in heroImages"
+        :key="image"
+        :src="image"
+        alt=""
+        aria-hidden="true"
+        class="hero-slide"
+        :class="{ active: currentHeroIndex === index }"
+      >
       <div class="hero-content">
         <h2>楽しく強くなれること。</h2>
         <p>秋岡塾はあなたの空手道の道を全力でサポートします</p>
@@ -19,6 +28,7 @@
             <p>JKJO全日本ジュニア空手道選手権大会において全国優勝４回、準優勝１回、３位１回の実績を持ちます。</p>
             <p>運動経験がない方でも、自分のペースで参加できる、気軽で楽しい雰囲気の道場です。</p>
             <p>強くなりたい、かっこよくなりたいという気持ちを大事にしながら、楽しく稽古できる環境をサポートします。</p>
+            <p>"楽しく強くなれること。お約束します。"</p>
           </div>
           <div class="about-image">
             <img src="/resource/jyukucho.jpg" alt="秋岡塾道場長" class="dojo-image">
@@ -58,7 +68,41 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+
+const heroImages = ref<string[]>([])
+const currentHeroIndex = ref(0)
+let heroTimer: number | undefined
+let heroLoadActive = true
+
+onMounted(async () => {
+  try {
+    const response = await fetch('/resource/hero-manifest.json')
+    if (!response.ok) {
+      throw new Error(`ヒーロー画像一覧の取得に失敗しました (${response.status})`)
+    }
+
+    const names = await response.json() as string[]
+    if (!heroLoadActive) return
+
+    heroImages.value = names.map((name) => `/resource/hero/${encodeURIComponent(name)}`)
+    if (heroImages.value.length > 1) {
+      heroTimer = window.setInterval(() => {
+        currentHeroIndex.value = (currentHeroIndex.value + 1) % heroImages.value.length
+      }, 5000)
+    }
+  } catch (error) {
+    console.error(error)
+  }
+})
+
+onBeforeUnmount(() => {
+  heroLoadActive = false
+  if (heroTimer !== undefined) {
+    window.clearInterval(heroTimer)
+  }
+})
 
 const philosophyItems = [
   {
@@ -140,13 +184,13 @@ const features = [
   transform: translateX(-50%);
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(90deg, #7c3aed 0%, #5b21b6 100%);
   border-radius: 2px;
 }
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+  background: #1a1a1a;
   color: white;
   padding: 6rem 2rem;
   text-align: center;
@@ -157,17 +201,30 @@ const features = [
 .hero::before {
   content: '';
   position: absolute;
-  top: -50%;
-  right: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg, rgba(26, 26, 26, 0.72) 0%, rgba(91, 33, 182, 0.45) 100%);
   pointer-events: none;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   max-width: 800px;
   margin: 0 auto;
 }
@@ -189,7 +246,7 @@ const features = [
 
 .cta-btn {
   display: inline-block;
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
@@ -198,13 +255,13 @@ const features = [
   text-decoration: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
   border: none;
 }
 
 .cta-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
 }
 
 /* About Section */

@@ -127,7 +127,7 @@ const toggleFaq = (id: number) => {
 }
 
 .breadcrumb a {
-  color: #ff6b6b;
+  color: #7c3aed;
   text-decoration: none;
 }
 
@@ -168,7 +168,7 @@ const toggleFaq = (id: number) => {
 
 .toggle-icon {
   font-size: 0.8rem;
-  color: #ff6b6b;
+  color: #7c3aed;
   transition: transform 0.3s ease;
 }
 
@@ -205,7 +205,7 @@ const toggleFaq = (id: number) => {
   padding: 3rem;
   border-radius: 10px;
   text-align: center;
-  border-left: 4px solid #ff6b6b;
+  border-left: 4px solid #7c3aed;
 }
 
 .faq-contact h3 {
@@ -223,7 +223,7 @@ const toggleFaq = (id: number) => {
 
 .cta-btn {
   display: inline-block;
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   padding: 1rem 2.5rem;
   font-size: 1rem;
@@ -237,7 +237,7 @@ const toggleFaq = (id: number) => {
 
 .cta-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.3);
 }
 
 /* Responsive */

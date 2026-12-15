@@ -50,24 +50,25 @@ const instructors = [
   {
     id: 1,
     emoji: '🥋',
-    name: '秋岡 道場長',
-    title: '道場長・主任講師',
-    bio: 'JKJO全日本ジュニア空手道選手権大会での多数の優勝実績を持つ。豊富な指導経験と実績で、初心者から上級者まで幅広い指導を行う。',
+    name: '秋岡 勝之',
+    title: '塾長',
+    bio: '運動未経験や運動苦手な子供達を全日本トップ選手に育てあげる空手界伝説のカリスマ指導者',
     classes: '全クラス・選手強化練習',
     experience: [
-      'JKJO全日本ジュニア空手道選手権大会 優勝4回',
-      '30年以上の指導経験',
-      '全国大会出場者多数輩出',
-      '統一世界武道空手道連盟認定'
+      '統一世界武道空手道連盟 秋岡塾',
+      '統一世界武道空手道連盟　6段',
+      '統一世界武道空手道連盟　副本部長',
+      'WKO世界組手連盟　6段',
+      'JKJO全日本空手審判機構'
     ]
   },
   {
     id: 2,
     emoji: '👩‍🏫',
-    name: '上村 夕貴子',
-    title: 'レディース空手講師',
-    bio: '女性向け空手クラスを担当。初心者の方への丁寧な指導と、ダイエット・健康維持を目指す女性をサポート。楽しく続けられる雰囲気づくりが得意。',
-    classes: 'レディース空手（月・木 20:30-21:50）',
+    name: '平山 武蔵',
+    title: '統一世界武道空手道連盟 初段',
+    bio: '九州トップ選手で現役全日本選手でもある。厳しく優しく明るい皆んなの先輩的存在',
+    classes: '全クラス・選手強化練習',
     experience: [
       'レディース空手専門講師',
       'ダイエット・健康指導経験豊富',
@@ -124,7 +125,7 @@ const instructors = [
 }
 
 .breadcrumb a {
-  color: #ff6b6b;
+  color: #7c3aed;
   text-decoration: none;
 }
 
@@ -154,7 +155,7 @@ const instructors = [
   text-align: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
-  border-top: 4px solid #ff6b6b;
+  border-top: 4px solid #7c3aed;
 }
 
 .instructor-card:hover {
@@ -175,7 +176,7 @@ const instructors = [
 
 .instructor-title {
   font-size: 0.95rem;
-  color: #ff6b6b;
+  color: #7c3aed;
   font-weight: 600;
   margin-bottom: 1rem;
 }
@@ -197,7 +198,7 @@ const instructors = [
 }
 
 .instructor-classes strong {
-  color: #ff6b6b;
+  color: #7c3aed;
   display: block;
   margin-bottom: 0.5rem;
 }
@@ -212,7 +213,7 @@ const instructors = [
 }
 
 .instructor-experience strong {
-  color: #ff6b6b;
+  color: #7c3aed;
   display: block;
   margin-bottom: 0.5rem;
 }
@@ -232,7 +233,7 @@ const instructors = [
   content: '✓';
   position: absolute;
   left: 0;
-  color: #ff6b6b;
+  color: #7c3aed;
   font-weight: 600;
 }
 
@@ -240,7 +241,7 @@ const instructors = [
   background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
   padding: 3rem 2rem;
   border-radius: 10px;
-  border-left: 4px solid #ff6b6b;
+  border-left: 4px solid #7c3aed;
   text-align: center;
 }
 

@@ -11,7 +11,13 @@
           <li><RouterLink to="/admission">入会案内</RouterLink></li>
           <li><RouterLink to="/instructors">指導者紹介</RouterLink></li>
           <li><RouterLink to="/pricing">料金案内</RouterLink></li>
-          <li><RouterLink to="/news">ニュース</RouterLink></li>
+          <li>
+            <RouterLink to="/news">
+              ニュース
+              <span v-if="hasNewNews" class="news-badge">NEW</span>
+              <span v-else-if="newsError" class="news-badge">取得エラー</span>
+            </RouterLink>
+          </li>
           <li><RouterLink to="/faq">FAQ</RouterLink></li>
           <li><RouterLink to="/contact">お問い合わせ</RouterLink></li>
         </ul>
@@ -32,7 +38,12 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onMounted } from 'vue'
 import { RouterLink, RouterView } from 'vue-router'
+import { loadNews, newsError, newsItems } from './data/news'
+
+const hasNewNews = computed(() => newsItems.value.some((item) => item.isNew))
+onMounted(loadNews)
 </script>
 
 <style scoped>
@@ -50,7 +61,7 @@ import { RouterLink, RouterView } from 'vue-router'
 
 /* Header & Navigation */
 .header {
-  background: #95654F;
+  background: #a374ed;
   color: white;
   position: sticky;
   top: 0;
@@ -95,7 +106,7 @@ import { RouterLink, RouterView } from 'vue-router'
 }
 
 .nav-links a:hover {
-  color: #ff6b6b;
+  color: #7c3aed;
 }
 
 .nav-links a:hover::after {
@@ -105,20 +116,35 @@ import { RouterLink, RouterView } from 'vue-router'
   left: 0;
   right: 0;
   height: 2px;
-  background: #ff6b6b;
+  background: #7c3aed;
 }
 
 .nav-links a.router-link-active {
-  color: #ff6b6b;
+  color: #7c3aed;
+}
+
+.news-badge {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #4c1d95;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 /* Footer */
 .footer {
-  background: #0a0a0a;
+  background: #814cdc;
   color: white;
   text-align: center;
   padding: 2rem;
-  border-top: 2px solid #ff6b6b;
+  border-top: 2px solid #7c3aed;
 }
 
 .footer-content p {

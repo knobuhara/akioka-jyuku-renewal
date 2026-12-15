@@ -16,7 +16,8 @@
           </div>
           <div class="contact-item">
             <h3>📍 所在地</h3>
-            <p>熊本市</p>
+            <p>〒861-8010</p>
+            <p>熊本県熊本市東区上南部３丁目４−１５</p>
             <p><a href="https://goo.gl/maps/N4i1LrYufHe7oSxMA" target="_blank" class="contact-link">地図を見る</a></p>
           </div>
           <div class="contact-item">
@@ -28,13 +29,14 @@
 
         <div class="contact-form-section">
           <h2>体験申し込み・お問い合わせ</h2>
-          <p>以下の情報をご入力の上、送信してください。</p>
+          <p>以下の情報をご入力の上、送信してください。入力内容はGoogleフォームに保存され、秋岡塾へメール通知されます。</p>
           
-          <form @submit.prevent="submitForm" class="contact-form">
+          <form :action="submissionUrl" method="post" @submit="checkSubmission" class="contact-form">
             <div class="form-group">
               <label for="name">お名前 *</label>
               <input 
                 v-model="form.name" 
+                name="name"
                 type="text" 
                 id="name" 
                 required 
@@ -45,24 +47,25 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="age">年齢（またはお子さんの年齢）*</label>
-                <select v-model="form.age" id="age" required>
+                <select v-model="form.age" name="age" id="age" required>
                   <option value="">選択してください</option>
-                  <option value="3-5">3～5歳</option>
-                  <option value="6-9">6～9歳</option>
-                  <option value="10-12">10～12歳</option>
-                  <option value="13-15">13～15歳</option>
-                  <option value="16-19">16～19歳</option>
-                  <option value="20-39">20～39歳</option>
-                  <option value="40-59">40～59歳</option>
-                  <option value="60+">60歳以上</option>
+                  <option>3～5歳</option>
+                  <option>6～9歳</option>
+                  <option>10～12歳</option>
+                  <option>13～15歳</option>
+                  <option>16～19歳</option>
+                  <option>20～39歳</option>
+                  <option>40～59歳</option>
+                  <option>60歳以上</option>
                 </select>
               </div>
               <div class="form-group">
                 <label for="gender">性別 *</label>
-                <select v-model="form.gender" id="gender" required>
+                <select v-model="form.gender" name="gender" id="gender" required>
                   <option value="">選択してください</option>
-                  <option value="male">男性</option>
-                  <option value="female">女性</option>
+                  <option>男性</option>
+                  <option>女性</option>
+                  <option>回答しない</option>
                 </select>
               </div>
             </div>
@@ -71,6 +74,7 @@
               <label for="phone">電話番号 *</label>
               <input 
                 v-model="form.phone" 
+                name="phone"
                 type="tel" 
                 id="phone" 
                 required 
@@ -82,6 +86,7 @@
               <label for="email">メールアドレス</label>
               <input 
                 v-model="form.email" 
+                name="email"
                 type="email" 
                 id="email" 
                 placeholder="example@email.com"
@@ -90,23 +95,23 @@
 
             <div class="form-group">
               <label for="experience">運動経験 *</label>
-              <select v-model="form.experience" id="experience" required>
+              <select v-model="form.experience" name="experience" id="experience" required>
                 <option value="">選択してください</option>
-                <option value="none">ない</option>
-                <option value="little">少しある</option>
-                <option value="some">ある</option>
-                <option value="experienced">経験豊富</option>
+                <option>ない</option>
+                <option>少しある</option>
+                <option>ある</option>
+                <option>経験豊富</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="class">希望クラス *</label>
-              <select v-model="form.class" id="class" required>
+              <label for="class">希望クラス・その他 *</label>
+              <select v-model="form.class" name="class" id="class" required>
                 <option value="">選択してください</option>
-                <option value="kids">キッズクラス（3～12歳）</option>
-                <option value="junior">一般初級クラス</option>
-                <option value="advanced">選手強化クラス</option>
-                <option value="ladies">レディース空手</option>
+                <option>キッズクラス（3～12歳）</option>
+                <option>一般クラス</option>
+                <option>選手強化クラス</option>
+                <option>その他問い合わせ</option>
               </select>
             </div>
 
@@ -114,6 +119,7 @@
               <label for="message">メッセージ（ご質問など）</label>
               <textarea 
                 v-model="form.message" 
+                name="message"
                 id="message" 
                 rows="5" 
                 placeholder="ご質問や特別なご要望があればこちらにご記入ください"
@@ -123,6 +129,8 @@
             <div class="form-group checkbox">
               <input 
                 v-model="form.agree" 
+                name="agree"
+                value="yes"
                 type="checkbox" 
                 id="agree" 
                 required
@@ -130,7 +138,8 @@
               <label for="agree">プライバシーポリシーに同意します *</label>
             </div>
 
-            <button type="submit" class="submit-btn">送信</button>
+            <p v-if="submissionStatus" role="status">{{ submissionStatus }}</p>
+            <button type="submit" class="submit-btn" :disabled="!submissionUrl">送信</button>
           </form>
         </div>
 
@@ -149,7 +158,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const form = ref({
@@ -164,39 +173,38 @@ const form = ref({
   agree: false
 })
 
-const submitForm = () => {
-  if (!form.value.name || !form.value.phone || !form.value.agree) {
-    alert('必須項目をすべてご入力ください')
-    return
+const submissionUrl = ref('')
+const submissionStatus = ref('送信先を確認しています。')
+
+onMounted(async () => {
+  try {
+    const configUrl = new URL(`${import.meta.env.BASE_URL}contact-config.json`, window.location.origin)
+    const response = await fetch(configUrl, { cache: 'no-store' })
+    if (!response.ok) throw new Error(`送信先設定を取得できません (${response.status})`)
+    const config: unknown = await response.json()
+    if (!config || typeof config !== 'object' || !('appsScriptUrl' in config) || typeof config.appsScriptUrl !== 'string') {
+      throw new Error('送信先設定の形式が正しくありません')
+    }
+    if (!config.appsScriptUrl) {
+      submissionStatus.value = 'お問い合わせフォームは現在準備中です。お電話をご利用ください。'
+      return
+    }
+    const url = new URL(config.appsScriptUrl)
+    if (url.origin !== 'https://script.google.com' ||
+        !/^\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(url.pathname) ||
+        url.username || url.password || url.search || url.hash) {
+      throw new Error('Apps Scriptの公開URLが正しくありません')
+    }
+    submissionUrl.value = url.href
+    submissionStatus.value = '送信後、Googleのページに結果が表示されます。'
+  } catch (error) {
+    console.error('お問い合わせ送信先の設定エラー:', error)
+    submissionStatus.value = '送信先を確認できません。お電話をご利用ください。'
   }
+})
 
-  const message = `
-【体験申し込み・お問い合わせ】
-
-お名前: ${form.value.name}
-年齢: ${form.value.age}
-性別: ${form.value.gender}
-電話番号: ${form.value.phone}
-メールアドレス: ${form.value.email || '未入力'}
-運動経験: ${form.value.experience}
-希望クラス: ${form.value.class}
-メッセージ: ${form.value.message || 'なし'}
-  `
-
-  alert(`以下の内容で送信されました。\n秋岡塾からのご連絡をお待ちください。\n\n電話: 096-285-3508\n\n${message}`)
-
-  // Reset form
-  form.value = {
-    name: '',
-    age: '',
-    gender: '',
-    phone: '',
-    email: '',
-    experience: '',
-    class: '',
-    message: '',
-    agree: false
-  }
+const checkSubmission = (event: Event) => {
+  if (!submissionUrl.value) event.preventDefault()
 }
 </script>
 
@@ -232,7 +240,7 @@ const submitForm = () => {
 }
 
 .breadcrumb a {
-  color: #ff6b6b;
+  color: #7c3aed;
   text-decoration: none;
 }
 
@@ -248,11 +256,11 @@ const submitForm = () => {
 }
 
 .contact-item {
-  background: rgba(255, 107, 107, 0.05);
+  background: rgba(124, 58, 237, 0.05);
   padding: 2rem;
   border-radius: 10px;
   text-align: center;
-  border-top: 4px solid #ff6b6b;
+  border-top: 4px solid #7c3aed;
 }
 
 .contact-item h3 {
@@ -262,7 +270,7 @@ const submitForm = () => {
 }
 
 .contact-link {
-  color: #ff6b6b;
+  color: #7c3aed;
   text-decoration: none;
   font-weight: 600;
   transition: color 0.3s ease;
@@ -271,7 +279,7 @@ const submitForm = () => {
 }
 
 .contact-link:hover {
-  color: #d63031;
+  color: #5b21b6;
   text-decoration: underline;
 }
 
@@ -338,8 +346,8 @@ const submitForm = () => {
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #ff6b6b;
-  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
 }
 
 .form-group.checkbox {
@@ -360,7 +368,7 @@ const submitForm = () => {
 }
 
 .submit-btn {
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   padding: 1rem;
   font-size: 1rem;
@@ -373,14 +381,21 @@ const submitForm = () => {
 
 .submit-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+  box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
+}
+
+.submit-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
 }
 
 .contact-note {
   background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
   padding: 2rem;
   border-radius: 10px;
-  border-left: 4px solid #ff6b6b;
+  border-left: 4px solid #7c3aed;
 }
 
 .contact-note h3 {
@@ -407,7 +422,7 @@ const submitForm = () => {
   content: '✓';
   position: absolute;
   left: 0;
-  color: #ff6b6b;
+  color: #7c3aed;
   font-weight: 600;
 }
 

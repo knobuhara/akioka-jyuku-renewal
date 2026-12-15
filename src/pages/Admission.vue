@@ -129,7 +129,7 @@ import { RouterLink } from 'vue-router'
 }
 
 .breadcrumb a {
-  color: #ff6b6b;
+  color: #7c3aed;
   text-decoration: none;
 }
 
@@ -149,7 +149,7 @@ import { RouterLink } from 'vue-router'
   padding: 2rem;
   border-radius: 10px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  border-left: 4px solid #ff6b6b;
+  border-left: 4px solid #7c3aed;
 }
 
 .admission-info h3 {
@@ -216,7 +216,7 @@ import { RouterLink } from 'vue-router'
 }
 
 .admission-cta {
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   padding: 3rem;
   border-radius: 10px;
@@ -239,7 +239,7 @@ import { RouterLink } from 'vue-router'
 .cta-btn-large {
   display: inline-block;
   background: white;
-  color: #ff6b6b;
+  color: #7c3aed;
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
   font-weight: 600;
@@ -285,7 +285,7 @@ import { RouterLink } from 'vue-router'
   justify-content: center;
   width: 50px;
   height: 50px;
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   font-size: 1.5rem;
   font-weight: 700;

@@ -8,68 +8,37 @@
           <RouterLink to="/">ホーム</RouterLink> / <span>ニュース</span>
         </div>
 
-        <div class="news-grid">
+        <p v-if="newsLoading" role="status">ニュースを読み込んでいます。</p>
+        <p v-else-if="newsError" role="alert">{{ newsError }}</p>
+        <div v-else class="news-grid">
           <div v-for="newsItem in newsItems" :key="newsItem.id" class="news-card">
-            <div class="news-date">{{ newsItem.date }}</div>
+            <div class="news-date">
+              {{ newsItem.date }}
+              <span v-if="newsItem.isNew" class="news-badge">NEW</span>
+            </div>
             <h3>{{ newsItem.title }}</h3>
-            <p>{{ newsItem.description }}</p>
-            <div class="news-category">
+            <template v-for="(content, index) in newsItem.content" :key="index">
+              <p v-if="content.type === 'body'" class="news-body">{{ content.text }}</p>
+              <img v-else-if="content.type === 'image'" class="news-image" :src="content.src" :alt="content.alt">
+              <p v-else><a :href="content.href" target="_blank" rel="noopener noreferrer">{{ content.text }}</a></p>
+            </template>
+            <div v-if="newsItem.category" class="news-category">
               <span class="category-tag">{{ newsItem.category }}</span>
             </div>
           </div>
         </div>
+        <p v-if="!newsLoading && !newsError && newsItems.length === 0" class="news-empty">現在、ニュースはありません。</p>
       </div>
     </section>
   </div>
 </template>
 
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
+import { loadNews, newsError, newsItems, newsLoading } from '../data/news'
 
-const newsItems = [
-  {
-    id: 1,
-    date: '2024年11月',
-    title: '冬季キャンペーン開催中',
-    description: '新規入会者対象の特別キャンペーンが始まりました。この機会にぜひ無料体験にご参加ください。初月の月謝が割引になります。',
-    category: 'キャンペーン'
-  },
-  {
-    id: 2,
-    date: '2024年10月',
-    title: '全国大会出場決定',
-    description: '秋岡塾の選手が全国大会への出場を決定しました。皆さんの応援よろしくお願いします。選手強化クラスの生徒が活躍します。',
-    category: '大会'
-  },
-  {
-    id: 3,
-    date: '2024年09月',
-    title: '新しい指導者が加わりました',
-    description: '豊富な経験を持つ新しい指導者が秋岡塾のチームに加わりました。より充実した指導体制でお迎えします。',
-    category: 'お知らせ'
-  },
-  {
-    id: 4,
-    date: '2024年08月',
-    title: 'レディース空手クラス開講',
-    description: '女性向けの空手教室を始めました。初心者の方も大歓迎です！ダイエットや健康維持に効果的です。',
-    category: 'クラス開講'
-  },
-  {
-    id: 5,
-    date: '2024年07月',
-    title: '全国大会入賞',
-    description: 'JKJO全日本ジュニア空手道選手権大会で、秋岡塾の複数の選手が上位入賞を果たしました。',
-    category: '実績'
-  },
-  {
-    id: 6,
-    date: '2024年06月',
-    title: '夏休みイベント予定',
-    description: '夏休み期間中の特別練習会と交流会の予定が決まりました。詳細はお問い合わせください。',
-    category: 'イベント'
-  }
-]
+onMounted(loadNews)
 </script>
 
 <style scoped>
@@ -104,7 +73,7 @@ const newsItems = [
 }
 
 .breadcrumb a {
-  color: #ff6b6b;
+  color: #7c3aed;
   text-decoration: none;
 }
 
@@ -124,7 +93,7 @@ const newsItems = [
   border-radius: 10px;
   overflow: hidden;
   transition: all 0.3s ease;
-  border-top: 4px solid #ff6b6b;
+  border-top: 4px solid #7c3aed;
 }
 
 .news-card:hover {
@@ -135,9 +104,20 @@ const newsItems = [
 
 .news-date {
   font-size: 0.9rem;
-  color: #ff6b6b;
+  color: #7c3aed;
   font-weight: 600;
   margin-bottom: 0.5rem;
+}
+
+.news-badge {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #4c1d95;
+  color: white;
+  font-size: 0.65rem;
+  line-height: 1.2;
 }
 
 .news-card h3 {
@@ -154,6 +134,22 @@ const newsItems = [
   margin-bottom: 1rem;
 }
 
+.news-body {
+  white-space: pre-line;
+}
+
+.news-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.news-card a {
+  color: #5b21b6;
+  overflow-wrap: anywhere;
+}
+
 .news-category {
   display: flex;
   gap: 0.5rem;
@@ -161,7 +157,7 @@ const newsItems = [
 
 .category-tag {
   display: inline-block;
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   padding: 0.3rem 0.8rem;
   border-radius: 20px;

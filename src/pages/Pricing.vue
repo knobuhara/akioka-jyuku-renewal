@@ -138,7 +138,7 @@ const pricingPlans = [
 }
 
 .breadcrumb a {
-  color: #ff6b6b;
+  color: #7c3aed;
   text-decoration: none;
 }
 
@@ -174,15 +174,15 @@ const pricingPlans = [
 }
 
 .pricing-card:hover {
-  border-color: #ff6b6b;
-  box-shadow: 0 10px 25px rgba(255, 107, 107, 0.15);
+  border-color: #7c3aed;
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.15);
 }
 
 .pricing-card h3 {
   font-size: 1.5rem;
   margin-bottom: 1.5rem;
   color: #1a1a1a;
-  border-bottom: 2px solid #ff6b6b;
+  border-bottom: 2px solid #7c3aed;
   padding-bottom: 1rem;
 }
 
@@ -193,7 +193,7 @@ const pricingPlans = [
 .pricing-schedule strong {
   display: block;
   font-size: 0.95rem;
-  color: #ff6b6b;
+  color: #7c3aed;
   margin-bottom: 0.5rem;
 }
 
@@ -226,7 +226,7 @@ const pricingPlans = [
 .price {
   font-size: 2.5rem;
   font-weight: 700;
-  color: #ff6b6b;
+  color: #7c3aed;
 }
 
 .price-unit {
@@ -238,7 +238,7 @@ const pricingPlans = [
 .pricing-btn {
   display: block;
   padding: 0.9rem 1.5rem;
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   border: none;
   border-radius: 8px;
@@ -252,7 +252,7 @@ const pricingPlans = [
 
 .pricing-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+  box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
 }
 
 .pricing-notes {
@@ -260,7 +260,7 @@ const pricingPlans = [
   padding: 2.5rem;
   border-radius: 10px;
   margin-bottom: 3rem;
-  border-left: 4px solid #ff6b6b;
+  border-left: 4px solid #7c3aed;
 }
 
 .pricing-notes h3 {
@@ -283,7 +283,7 @@ const pricingPlans = [
 }
 
 .pricing-cta {
-  background: linear-gradient(135deg, #ff6b6b 0%, #d63031 100%);
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
   color: white;
   padding: 3rem;
   border-radius: 10px;
@@ -305,7 +305,7 @@ const pricingPlans = [
 .cta-btn-large {
   display: inline-block;
   background: white;
-  color: #ff6b6b;
+  color: #7c3aed;
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
   font-weight: 600;
