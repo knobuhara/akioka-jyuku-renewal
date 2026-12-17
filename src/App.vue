@@ -2,11 +2,21 @@
   <div id="app" class="app-container">
     <!-- Header/Navigation -->
     <header class="header">
-      <nav class="navbar">
-        <RouterLink to="/" class="nav-brand">
-          <img src="/resource/akioka.jpg" alt="秋岡塾" class="logo-image">
+      <nav class="navbar" aria-label="メインナビゲーション" @keydown.esc="menuOpen = false">
+        <RouterLink to="/" class="nav-brand" @click="menuOpen = false">
+          <img :src="`${baseUrl}resource/akioka.jpg`" alt="秋岡塾" class="logo-image">
         </RouterLink>
-        <ul class="nav-links">
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-controls="main-nav-links"
+          :aria-expanded="menuOpen"
+          :aria-label="menuOpen ? 'メニューを閉じる' : 'メニューを開く'"
+          @click="menuOpen = !menuOpen"
+        >
+          <span aria-hidden="true" class="menu-icon"><span></span><span></span><span></span></span>
+        </button>
+        <ul id="main-nav-links" class="nav-links" :class="{ 'is-open': menuOpen }" @click="menuOpen = false">
           <li><RouterLink to="/">ホーム</RouterLink></li>
           <li><RouterLink to="/admission">入会案内</RouterLink></li>
           <li><RouterLink to="/instructors">指導者紹介</RouterLink></li>
@@ -38,11 +48,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
+import { computed, onMounted, ref, watch } from 'vue'
+import { RouterLink, RouterView, useRoute } from 'vue-router'
 import { loadNews, newsError, newsItems } from './data/news'
 
+const baseUrl = import.meta.env.BASE_URL
+const menuOpen = ref(false)
+const route = useRoute()
 const hasNewNews = computed(() => newsItems.value.some((item) => item.isNew))
+watch(() => route.fullPath, () => { menuOpen.value = false })
 onMounted(loadNews)
 </script>
 
@@ -88,6 +102,10 @@ onMounted(loadNews)
   height: 60px;
   object-fit: contain;
   object-position: left;
+}
+
+.menu-toggle {
+  display: none;
 }
 
 .nav-links {
@@ -155,17 +173,67 @@ onMounted(loadNews)
 
 /* Responsive */
 @media (max-width: 768px) {
+  .navbar {
+    position: relative;
+    padding: 1rem;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid white;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    display: flex;
+    width: 22px;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .menu-icon span {
+    height: 2px;
+    background: currentColor;
+  }
+
   .nav-links {
     display: none;
-  }
-
-  .navbar {
+    position: absolute;
+    top: 100%;
+    right: 1rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     flex-direction: column;
-    gap: 1rem;
+    gap: 0;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    background: #a374ed;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   }
 
-  .nav-brand {
-    text-align: center;
+  .nav-links.is-open {
+    display: flex;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.75rem;
+  }
+
+  .news-badge {
+    position: static;
+    display: inline-block;
+    margin-left: 0.5rem;
+    transform: none;
   }
 }
 </style>

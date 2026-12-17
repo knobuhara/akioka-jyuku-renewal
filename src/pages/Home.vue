@@ -31,7 +31,7 @@
             <p>"楽しく強くなれること。お約束します。"</p>
           </div>
           <div class="about-image">
-            <img src="/resource/jyukucho.jpg" alt="秋岡塾道場長" class="dojo-image">
+            <img :src="`${baseUrl}resource/jyukucho.jpg`" alt="秋岡塾道場長" class="dojo-image">
           </div>
         </div>
       </div>
@@ -71,6 +71,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
+const baseUrl = import.meta.env.BASE_URL
 const heroImages = ref<string[]>([])
 const currentHeroIndex = ref(0)
 let heroTimer: number | undefined
@@ -78,7 +79,7 @@ let heroLoadActive = true
 
 onMounted(async () => {
   try {
-    const response = await fetch('/resource/hero-manifest.json')
+    const response = await fetch(`${baseUrl}resource/hero-manifest.json`)
     if (!response.ok) {
       throw new Error(`ヒーロー画像一覧の取得に失敗しました (${response.status})`)
     }
@@ -86,7 +87,7 @@ onMounted(async () => {
     const names = await response.json() as string[]
     if (!heroLoadActive) return
 
-    heroImages.value = names.map((name) => `/resource/hero/${encodeURIComponent(name)}`)
+    heroImages.value = names.map((name) => `${baseUrl}resource/hero/${encodeURIComponent(name)}`)
     if (heroImages.value.length > 1) {
       heroTimer = window.setInterval(() => {
         currentHeroIndex.value = (currentHeroIndex.value + 1) % heroImages.value.length
